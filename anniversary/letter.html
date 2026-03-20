@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Letter 💌</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #ff4d4d; /* red background */
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Letter container */
+  .letter-container {
+    position: relative;
+    width: 350px;
+    max-width: 90vw;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    z-index: 2;
+    opacity: 0; /* hidden initially */
+    transition: opacity 1s ease;
+  }
+
+  /* Letter text */
+  .letter-container p {
+    line-height: 1.5;
+    font-size: 16px;
+    color: #333;
+  }
+
+  .letter-container button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    background: #ff5c8d;
+    color: white;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Floating emojis overlay */
+  .emoji {
+    position: absolute;
+    font-size: 20px;
+    pointer-events: none;
+    animation: floatDown 3s linear forwards;
+  }
+
+  @keyframes floatDown {
+    0% { transform: translateY(-50px); opacity: 1; }
+    100% { transform: translateY(300px); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="letter-container" id="letter">
+  <p>Dear Mom and Dad,</p>
+  <p>Happy Anniversary! Another year has passed, and it’s amazing to see the two of you still going strong, hand in hand. Your love isn’t just about the big moments, but the quiet, everyday ones—the laughter, the little sacrifices, the shared glances that say more than words ever could.</p>
+  <p>You’ve shown me what commitment, patience, and true partnership look like. Seeing the two of you together is a reminder that love isn’t just about the fireworks at the start, but about building a life that supports, challenges, and cherishes one another every single day.</p>
+  <p>Thank you for being such incredible role models, not just as parents but as a couple. Your journey together inspires me more than I can express. Here’s to many more years of happiness, love, and shared memories.</p>
+  <p>With all my love,<br>Thurga</p>
+  <button onclick="backToStart()">Back</button>
+</div>
+
+<script>
+  const emojis = ['❤️', '😍', '🌸'];
+  const numEmojis = 60;
+
+  function showMessage() {
+    const letter = document.getElementById('letter');
+    letter.style.opacity = 1;
+  }
+
+  // Generate floating emojis covering the screen
+  for (let i = 0; i < numEmojis; i++) {
+    const e = document.createElement('div');
+    e.className = 'emoji';
+    e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    e.style.left = Math.random() * 100 + 'vw';
+    e.style.top = Math.random() * 100 + 'vh';
+    e.style.fontSize = (15 + Math.random() * 25) + 'px';
+    e.style.animationDuration = (3 + Math.random() * 2) + 's';
+    document.body.appendChild(e);
+
+    // Remove emoji after animation to reveal message
+    setTimeout(() => {
+      e.remove();
+      // If last emoji removed, show letter
+      if (i === numEmojis - 1) showMessage();
+    }, (3 + Math.random() * 2) * 1000);
+  }
+
+  function backToStart() {
+    window.location.href = 'index.html';
+  }
+</script>
+
+</body>
+</html>
